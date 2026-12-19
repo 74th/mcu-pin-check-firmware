@@ -23,10 +23,11 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 | STMicro [STM32G431](stm32g431)         | TX: B6    | STM32Cube   | PlatformIO      | [stm32g431.bin](./release/stm32g431.bin)                   |
 | Espressif [ESP32](esp32)               | TX: TXD0  | Arduino     | PlatformIO      | [esp32.bin](./release/esp32.bin)                           |
 | Espressif [ESP32-S3](esp32s3)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32s3.bin](./release/esp32s3.bin)                       |
+| Espressif [ESP32-S3](esp32s3)          | USB Serial | Arduino    | PlatformIO      | [esp32s3-usb.bin](./release/esp32s3-usb.bin)               |
 | Espressif [ESP32-C2(ESP8684)](esp32c2) | TX: TXD0  | Arduino     | PlatformIO      | [esp32c2.bin](./release/esp32c2.bin)                       |
 | Espressif [ESP32-C3](esp32c3)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32c3.bin](./release/esp32c3.bin)                       |
-| Espressif [ESP32-C6](esp32c6)          | USB CDC   | Arduino     | Arduino         | [esp32c6.bin](./release/esp32c6.bin)                       |
-| Espressif [ESP32-H2](esp32h2)          | USB CDC   | Arduino     | Arduino         | [esp32h2.bin](./release/esp32h2.bin)                       |
+| Espressif [ESP32-C6](esp32c6)          | TX: TXD0  | Arduino     | Arduino         | [esp32c6.bin](./release/esp32c6.bin)                       |
+| Espressif [ESP32-H2](esp32h2)          | TX: TXD0  | Arduino     | Arduino         | [esp32h2.bin](./release/esp32h2.bin)                       |
 | WCH [CH32V003F4P6](ch32v003f4p6)       | TX: D5    | WCH SDK     | PlatformIO      | [ch32v003f4p6-uart.bin](./release/ch32v003f4p6-uart.bin)   |
 | WCH [CH32V003F4P6](ch32v003f4p6)       | SDI log   | WCH SDK     | PlatformIO      | [ch32v003f4p6-sdi.bin](./release/ch32v003f4p6-sdi.bin)     |
 | WCH [CH32V003F4P6](ch32v003-swd)       | SWDIO log | ch32v003fun | Make            | [ch32v003_swdio-log.bin](./release/ch32v003_swdio-log.bin) |
@@ -45,21 +46,21 @@ WIP
 
 ### Espressif ESP32 Series
 
-#### esptool.py
+ESP32 系の `release/*.bin` はブートローダー、パーティションテーブル、アプリを含む統合イメージです。リポジトリのルートから `0x0` に書き込みます。
 
-https://github.com/espressif/esptool
-
-```
-esptool.py --chip esp32 --port /dev/ttyUSB0 --baud 115200 write_flash 0x10000 esp32.bin
+```sh
+espflash write-bin --port /dev/ttyACM0 0x0 release/esp32s3.bin
 ```
 
-#### espflash
+esptool を使う場合も、統合イメージを `0x0` に書き込みます。
 
-https://github.com/esp-rs/espflash
+```sh
+esptool --chip esp32s3 --port /dev/ttyACM0 write-flash 0x0 release/esp32s3.bin
+```
 
-```
-espflash write-bin 0x10000 esp32.bin
-```
+ポートとファイルは使用するデバイスに合わせて変更してください。シリアル通信速度は 115200 bps です。[ファイル一覧と書き込み方法](release/README.md)も参照してください。
+
+ESP32-S3 の USB Serial 版は GPIO 43・44（TXD0・RXD0）もチェックします。UART0 版と USB Serial 版の両方で GPIO 47・48 をチェックします。
 
 ### WCH
 

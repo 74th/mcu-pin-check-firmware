@@ -43,11 +43,11 @@ void loop()
       statuses[i].status = r;
       if (r == 0)
       {
-        Serial.printf("%d L\n", statuses[i].pin_no);
+        Serial.printf("%d L\r\n", statuses[i].pin_no);
       }
       else
       {
-        Serial.printf("%d H\n", statuses[i].pin_no);
+        Serial.printf("%d H\r\n", statuses[i].pin_no);
       }
     }
   }
@@ -56,7 +56,7 @@ void loop()
   int n = Serial.read(buf, 256);
   if (n > 0)
   {
-    Serial.printf("RX: %s\n", buf);
+    Serial.printf("RX: %s\r\n", buf);
   }
 
   delay(100);

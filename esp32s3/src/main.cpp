@@ -6,7 +6,11 @@ typedef struct __Status
   int status;
 } Status;
 
-#define IO_NUM 27
+#if ARDUINO_USB_CDC_ON_BOOT
+#define IO_NUM 31
+#else
+#define IO_NUM 29
+#endif
 
 Status statuses[IO_NUM] = {
     {GPIO_NUM_0, 0},
@@ -34,8 +38,14 @@ Status statuses[IO_NUM] = {
     {GPIO_NUM_40, 0},
     {GPIO_NUM_41, 0},
     {GPIO_NUM_42, 0},
+#if ARDUINO_USB_CDC_ON_BOOT
+    {GPIO_NUM_43, 0},
+    {GPIO_NUM_44, 0},
+#endif
     {GPIO_NUM_45, 0},
     {GPIO_NUM_46, 0},
+    {GPIO_NUM_47, 0},
+    {GPIO_NUM_48, 0},
 };
 
 void setup()
@@ -59,11 +69,11 @@ void loop()
       statuses[i].status = r;
       if (r == 0)
       {
-        Serial.printf("%d L\n", statuses[i].pin_no);
+        Serial.printf("%d L\r\n", statuses[i].pin_no);
       }
       else
       {
-        Serial.printf("%d H\n", statuses[i].pin_no);
+        Serial.printf("%d H\r\n", statuses[i].pin_no);
       }
     }
   }
@@ -72,7 +82,7 @@ void loop()
   int n = Serial.read(buf, 256);
   if (n > 0)
   {
-    Serial.printf("RX: %s\n", buf);
+    Serial.printf("RX: %s\r\n", buf);
   }
 
   delay(100);
