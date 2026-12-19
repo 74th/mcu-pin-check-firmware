@@ -38,6 +38,21 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 | Raspberry Pi [RP2040](rp2040)          | USB CDC   | Pico SDK    | cmake           | [rp2040.uf2](./release/rp2040.uf2)                         |
 | Raspberry Pi [RP2350](rp2350)          | USB CDC   | Pico SDK    | cmake           | [rp2350.uf2](./release/rp2350.uf2)                         |
 
+## CH32V002 / CH32V006（ch32fun 同梱版）
+
+[ビルド・配線・使用方法](ch32v00x-ch32fun/README.md)。MounRiverStudio 不要で、
+4品種それぞれに SDI / UART 出力版を用意。UART は MCU TX → アダプター RX、115200 8N1。
+
+| MCU | SDI版 | UART版 |
+| --- | --- | --- |
+| CH32V002F4P6 | [BIN](release/ch32v002f4p6-sdi.bin) | [BIN](release/ch32v002f4p6-uart.bin) |
+| CH32V002J4M6 | [BIN](release/ch32v002j4m6-sdi.bin) | [BIN](release/ch32v002j4m6-uart.bin) |
+| CH32V006K8U7 | [BIN](release/ch32v006k8u7-sdi.bin) | [BIN](release/ch32v006k8u7-uart.bin) |
+| CH32V006F8P7 | [BIN](release/ch32v006f8p7-sdi.bin) | [BIN](release/ch32v006f8p7-uart.bin) |
+
+ビルドとホストテストを確認済み。実機の書き込み・動作観測は未確認。
+既存の `ch32v002-uart` / `ch32v006-uart` は MounRiverStudio を使用した旧版。
+
 ## How to write and use
 
 ### STMicro
