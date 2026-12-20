@@ -69,9 +69,6 @@ make test       # ホストの C コンパイラと Python 3 で8構成の GPIO/
 make release    # 8構成をビルドして ../release/<device>-<mode>.bin/.hex にコピー
 ```
 
-既存の MounRiverStudio 版 `../ch32v002-uart/` と `../ch32v006-uart/` は旧版として残している。
-この実装はそれらのソースやビルド環境には依存しない。
-
 ## 書き込みとログ観測
 
 ビルド、書き込み、実行観測は別の段階。今回確認したのはビルドとホストテストであり、

@@ -31,8 +31,6 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 | WCH [CH32V003F4P6](ch32v003f4p6)       | TX: D5    | WCH SDK     | PlatformIO      | [ch32v003f4p6-uart.bin](./release/ch32v003f4p6-uart.bin)   |
 | WCH [CH32V003F4P6](ch32v003f4p6)       | SDI log   | WCH SDK     | PlatformIO      | [ch32v003f4p6-sdi.bin](./release/ch32v003f4p6-sdi.bin)     |
 | WCH [CH32V003F4P6](ch32v003-swd)       | SWDIO log | ch32v003fun | Make            | [ch32v003_swdio-log.bin](./release/ch32v003_swdio-log.bin) |
-| WCH [CH32V002](ch32v002-uart)          | TX: D5    | WCH SDK     | MounRiverStudio | [ch32v002-uart.bin](./release/ch32v002-uart.bin)           |
-| WCH [CH32V006](ch32v006-uart)          | TX: D5    | WCH SDK     | MounRiverStudio | [ch32v006-uart.bin](./release/ch32v006-uart.bin)           |
 | WCH [CH32V203C8T6](ch32v203c8t6)       | TX: A9    | WCH SDK     | PlatformIO      | [ch32v203c8t6.bin](./release/ch32v203c8t6.bin)             |
 | WCH [CH32X035](ch32x035)               | TX: B10   | WCH SDK     | PlatformIO      | [ch32x035.bin](./release/ch32x035.bin)                     |
 | Raspberry Pi [RP2040](rp2040)          | USB CDC   | Pico SDK    | cmake           | [rp2040.uf2](./release/rp2040.uf2)                         |
@@ -51,7 +49,6 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 | CH32V006F8P7 | [BIN](release/ch32v006f8p7-sdi.bin) | [BIN](release/ch32v006f8p7-uart.bin) |
 
 ビルドとホストテストを確認済み。実機の書き込み・動作観測は未確認。
-既存の `ch32v002-uart` / `ch32v006-uart` は MounRiverStudio を使用した旧版。
 
 ## How to write and use
 
