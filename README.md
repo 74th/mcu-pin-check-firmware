@@ -5,14 +5,14 @@ This allows you to check if each IO is soldered as expected after implementation
 
 Built with PlatformIO, verified build on Ubuntu AMD64 machine.
 
-The built image can be found in [./release/](./release/).
+The built images and flashing instructions can be found in [./release/](./release/README.md).
 
 各 IO と GND を繋ぐと、UART で `A1: H` というように各 GPIO の変化を教えてくれるファームウェア。
 これで実装後に各 IO が期待通りに実装されているかどうかを確認できる。
 
 PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルドを確認済み。
 
-ビルド済みイメージは [./release/](./release/) にあります。
+ビルド済みイメージと書き込み方法は [./release/](./release/README.md) にあります。
 
 ## Supported MCU (対応 MCU)
 
