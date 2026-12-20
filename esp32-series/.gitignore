@@ -1,0 +1,7 @@
+.pio/
+.dummy/
+managed_components/
+CMakeLists.txt
+dependencies.lock
+sdkconfig.defaults
+sdkconfig.esp32c2

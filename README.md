@@ -21,13 +21,13 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 | STMicro [STM32F103C8](stm32f103c8)     | TX: A9    | STM32Cube   | PlatformIO      | [stm32f103c8.bin](./release/stm32f103c8.bin)               |
 | STMicro [STM32G030F6](stm32g030f6)     | TX: B3    | STM32Cube   | PlatformIO      | [stm32g030f6.bin](./release/stm32g030f6.bin)               |
 | STMicro [STM32G431](stm32g431)         | TX: B6    | STM32Cube   | PlatformIO      | [stm32g431.bin](./release/stm32g431.bin)                   |
-| Espressif [ESP32](esp32)               | TX: TXD0  | Arduino     | PlatformIO      | [esp32.bin](./release/esp32.bin)                           |
-| Espressif [ESP32-S3](esp32s3)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32s3.bin](./release/esp32s3.bin)                       |
-| Espressif [ESP32-S3](esp32s3)          | USB Serial | Arduino    | PlatformIO      | [esp32s3-usb.bin](./release/esp32s3-usb.bin)               |
-| Espressif [ESP32-C2(ESP8684)](esp32c2) | TX: TXD0  | Arduino     | PlatformIO      | [esp32c2.bin](./release/esp32c2.bin)                       |
-| Espressif [ESP32-C3](esp32c3)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32c3.bin](./release/esp32c3.bin)                       |
-| Espressif [ESP32-C6](esp32c6)          | TX: TXD0  | Arduino     | Arduino         | [esp32c6.bin](./release/esp32c6.bin)                       |
-| Espressif [ESP32-H2](esp32h2)          | TX: TXD0  | Arduino     | Arduino         | [esp32h2.bin](./release/esp32h2.bin)                       |
+| Espressif [ESP32](esp32-series/)               | TX: TXD0  | Arduino     | PlatformIO      | [esp32.bin](./release/esp32.bin)                           |
+| Espressif [ESP32-S3](esp32-series/)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32s3.bin](./release/esp32s3.bin)                       |
+| Espressif [ESP32-S3](esp32-series/)          | USB Serial | Arduino    | PlatformIO      | [esp32s3-usb.bin](./release/esp32s3-usb.bin)               |
+| Espressif [ESP32-C2(ESP8684)](esp32-series/) | TX: TXD0  | Arduino     | PlatformIO      | [esp32c2.bin](./release/esp32c2.bin)                       |
+| Espressif [ESP32-C3](esp32-series/)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32c3.bin](./release/esp32c3.bin)                       |
+| Espressif [ESP32-C6](esp32-series/)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32c6.bin](./release/esp32c6.bin)                       |
+| Espressif [ESP32-H2](esp32-series/)          | TX: TXD0  | Arduino     | PlatformIO      | [esp32h2.bin](./release/esp32h2.bin)                       |
 | WCH [CH32V003F4P6](ch32v003f4p6)       | TX: D5    | WCH SDK     | PlatformIO      | [ch32v003f4p6-uart.bin](./release/ch32v003f4p6-uart.bin)   |
 | WCH [CH32V003F4P6](ch32v003f4p6)       | SDI log   | WCH SDK     | PlatformIO      | [ch32v003f4p6-sdi.bin](./release/ch32v003f4p6-sdi.bin)     |
 | WCH [CH32V003F4P6](ch32v003-swd)       | SWDIO log | ch32v003fun | Make            | [ch32v003_swdio-log.bin](./release/ch32v003_swdio-log.bin) |
@@ -57,6 +57,8 @@ PlatformIO で構築（例外あり）。Ubuntu AMD64 マシンにてビルド�
 WIP
 
 ### Espressif ESP32 Series
+
+ESP32 系の共通ソースと PlatformIO の環境設定は [esp32-series/](esp32-series/) にあります。たとえば `pio run -d esp32-series -e esp32s3-usb` で ESP32-S3 USB Serial 版をビルドできます。利用可能な環境は `esp32-series/platformio.ini` に記載しています。
 
 ESP32 系の `release/*.bin` はブートローダー、パーティションテーブル、アプリを含む統合イメージです。リポジトリのルートから `0x0` に書き込みます。
 

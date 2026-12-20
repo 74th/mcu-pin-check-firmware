@@ -1,7 +1,0 @@
-# ESP32-S3
-
-## Untested Ports
-
-- GPIO19-20: USB
-- GPIO35-37: FLASH
-- GPIO43-44: UART0
